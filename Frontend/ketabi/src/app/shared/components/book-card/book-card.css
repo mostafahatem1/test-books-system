@@ -1,0 +1,180 @@
+.book-card-wrapper {
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+.book-card {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff8dc;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Styling */
+.card-img-top {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.book-card:hover .card-img-top {
+  transform: scale(1.03);
+  filter: brightness(0.9);
+}
+
+/* Overlay Styling */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.book-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.overlay-controls {
+  display: flex;
+  gap: 12px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.overlay-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.overlay-link:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
+.overlay-link i {
+  pointer-events: none;
+}
+
+.btn-cart {
+  background: #31291e;
+  color: #fff;
+}
+
+.btn-cart:hover {
+  background: #1a1410;
+}
+
+.btn-details {
+  background: #ffffff;
+  color: #333;
+}
+
+.btn-details:hover {
+  background: #f0f0f0;
+}
+
+/* Card Body */
+.card-body {
+  padding: 12px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-title {
+  color: #8b4513;
+  font-family: 'Georgia', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.card-text {
+  color: #6b4423;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+/* Price and Rating */
+.card-footer-info {
+  margin-top: auto;
+}
+
+.price-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.price {
+  font-weight: 600;
+  color: #d9534f;
+  font-size: 0.9rem;
+}
+
+.rating {
+  color: #f39c12;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .book-card-wrapper {
+    max-width: 180px;
+  }
+
+  .card-img-top {
+    height: 220px;
+  }
+
+  .overlay-link {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}
